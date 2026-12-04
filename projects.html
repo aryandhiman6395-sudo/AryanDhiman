@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061321">
+    <title>Projects | NOVA Technology</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* PROJECT IMAGES */
+        .project-art {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .project-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s ease;
+        }
+
+        .project:hover .project-art img {
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap nav">
+
+            <a class="brand" href="index.html">NOVA<span>.</span></a>
+
+            <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+
+            <nav class="links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a class="active" href="projects.html">Projects</a>
+                <a href="insights.html">Insights</a>
+                <a href="contact.html">Contact</a>
+                <a class="nav-cta" href="contact.html">Let's Talk ↗</a>
+            </nav>
+
+            <a class="nav-cta" href="contact.html">Let's Talk ↗</a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="wrap">
+                <div class="eyebrow">Selected work</div>
+
+                <h1>Ideas turned into experiences.</h1>
+
+                <p>
+                    A glimpse at the kind of digital experiences we love creating.
+                    Replace these sample projects with your own work and case studies.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+
+                <div class="project-grid">
+
+                    <!-- PROJECT 1 -->
+                    <article class="project">
+
+                        <div class="project-art">
+                           <img src="../assets/hero-character.jpg" alt="Northstar Dashboard">
+                        </div>
+
+                        <div class="project-info">
+                            <small>WEB PLATFORM</small>
+                            <h3>Northstar Dashboard</h3>
+                            <p>
+                                A clear, data-led workspace that helps teams
+                                make confident decisions.
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <!-- PROJECT 2 -->
+                    <article class="project">
+
+                        <div class="project-art">
+                            <img src="../assets/project-healthify.jpg" alt="MoveWell App">
+                        </div>
+
+                        <div class="project-info">
+                            <small>MOBILE EXPERIENCE</small>
+                            <h3>MoveWell App</h3>
+                            <p>
+                                A friendly mobile experience built to make
+                                everyday progress easier.
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <!-- PROJECT 3 -->
+                    <article class="project">
+
+                        <div class="project-art">
+                            <img src="../assets/project-nature.jpg" alt="Forma Store">
+                        </div>
+
+                        <div class="project-info">
+                            <small>ECOMMERCE</small>
+                            <h3>Forma Store</h3>
+                            <p>
+                                A modern storefront focused on product
+                                discovery and a smooth checkout.
+                            </p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap foot">
+            <span>© <span data-year></span> NOVA Technology. Built to move you forward.</span>
+            <span>Build. Innovate. Elevate.</span>
+        </div>
+    </footer>
+
+    <nav class="mobile-bottom">
+        <a href="index.html"><span>⌂</span>Home</a>
+        <a href="services.html"><span>▦</span>Services</a>
+        <a href="projects.html" class="active"><span>▣</span>Projects</a>
+        <a href="insights.html"><span>⌁</span>Insights</a>
+        <a href="contact.html"><span>♙</span>Contact</a>
+    </nav>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

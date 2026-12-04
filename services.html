@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services | NOVA Technology</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* SERVICES PAGE */
+.services-page {
+    background: #ffffff;
+    color: #171725;
+    min-height: 100vh;
+    padding: 55px 0 90px;
+}
+
+.services-wrap {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+.services-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.services-heading small {
+    color: #8a42db;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.services-heading h1 {
+    font-family: Manrope, sans-serif;
+    font-size: clamp(27px, 4vw, 43px);
+    line-height: 1.25;
+    margin: 12px 0;
+    font-weight: 800;
+    color: #191827;
+}
+
+.services-heading p {
+    color: #898895;
+    font-size: 14px;
+    max-width: 520px;
+    margin: 12px auto;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.service-box {
+    background: #fff;
+    min-width: 0;
+    text-align: center;
+    border-radius: 20px;
+    padding: 22px 20px 20px;
+    box-shadow: 0 12px 35px rgba(40, 32, 75, 0.075);
+    border: 1px solid #f5f2fa;
+    transition: transform .3s ease, box-shadow .3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service-box:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(91, 52, 160, .13);
+}
+
+.service-art {
+    height: 145px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.service-art::before {
+    content: "";
+    width: 115px;
+    height: 115px;
+    background: #f5efff;
+    border-radius: 50%;
+    position: absolute;
+    opacity: .85;
+}
+
+.service-art .illustration {
+    position: relative;
+    z-index: 1;
+    font-size: 76px;
+    filter: drop-shadow(0 10px 8px rgba(60, 40, 90, .12));
+    transition: transform .3s ease;
+}
+
+.service-box:hover .illustration {
+    transform: scale(1.08);
+}
+
+.service-box h3 {
+    color: #242232;
+    font-family: Manrope, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 8px 0 10px;
+}
+
+.service-box p {
+    font-size: 13px;
+    color: #96939f;
+    line-height: 1.8;
+    max-width: 260px;
+    margin: 0 auto 20px;
+    flex-grow: 1;
+}
+
+/* BUY + PREVIEW BUTTONS */
+.service-actions {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.service-actions a {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.buy-btn {
+    background: #1599ef;
+    color: white;
+}
+
+.preview-btn {
+    background: linear-gradient(135deg, #c12ce9, #5411d9);
+    color: white;
+}
+
+.service-actions a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(80,40,150,.18);
+}
+
+/* CTA */
+.service-cta {
+    text-align: center;
+    margin-top: 65px;
+    padding: 42px 20px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #f7f1ff, #eff7ff);
+}
+
+.service-cta h2 {
+    font-family: Manrope, sans-serif;
+    font-size: 27px;
+    color: #201d30;
+    margin: 0 0 10px;
+}
+
+.service-cta p {
+    color: #858291;
+    font-size: 14px;
+    margin: 0 0 22px;
+}
+
+.service-cta a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 25px;
+    color: #fff;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #b72be8, #5411d9);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* WEBSITE PREVIEW POPUP */
+.preview-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, .88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.preview-modal.active {
+    display: flex;
+}
+
+.preview-window {
+    width: min(1200px, 100%);
+    height: 92vh;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 80px rgba(0,0,0,.3);
+}
+
+/* PREMIUM PREVIEW HEADER */
+.preview-header {
+    min-height: 68px;
+    flex-shrink: 0;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf3;
+    color: #172b40;
+}
+
+#previewTitle {
+    font-family: Manrope, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.4px;
+    color: #172b40;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.preview-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.preview-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1599ef, #0876d1);
+    padding: 11px 18px;
+    min-height: 42px;
+    border-radius: 9px;
+    font-family: Manrope, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    transition: .25s ease;
+}
+
+.preview-open:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(21,153,239,.25);
+}
+
+.preview-open span {
+    display: inline-block;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.preview-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    background: #ef4444;
+    color: #ffffff;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.preview-close:hover {
+    background: #dc2626;
+    transform: scale(1.06);
+    box-shadow: 0 5px 14px rgba(239,68,68,.3);
+}
+
+.preview-window iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: none;
+    background: white;
+    pointer-events: auto;
+}
+
+/* TABLET */
+@media(max-width: 850px) {
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .service-art {
+        height: 125px;
+    }
+
+    .service-art .illustration {
+        font-size: 65px;
+    }
+}
+
+/* MOBILE */
+@media(max-width: 520px) {
+    .services-page {
+        padding: 40px 0 65px;
+    }
+
+    .services-wrap {
+        width: 92%;
+    }
+
+    .services-heading {
+        margin-bottom: 28px;
+    }
+
+    .services-heading h1 {
+        font-size: 27px;
+    }
+
+    .services-heading p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .service-box {
+        padding: 12px 9px 14px;
+        border-radius: 15px;
+    }
+
+    .service-art {
+        height: 105px;
+        margin-bottom: 5px;
+    }
+
+    .service-art::before {
+        height: 85px;
+        width: 85px;
+    }
+
+    .service-art .illustration {
+        font-size: 52px;
+    }
+
+    .service-box h3 {
+        font-size: 13px;
+        line-height: 1.4;
+        margin: 7px 0;
+    }
+
+    .service-box p {
+        font-size: 10px;
+        line-height: 1.6;
+        margin-bottom: 13px;
+    }
+
+    .service-actions {
+        gap: 6px;
+    }
+
+    .service-actions a {
+        font-size: 11px;
+        padding: 10px 4px;
+    }
+
+    .service-cta {
+        margin-top: 40px;
+        padding: 30px 15px;
+    }
+
+    .service-cta h2 {
+        font-size: 21px;
+    }
+
+    .preview-modal {
+        padding: 0;
+    }
+
+    .preview-window {
+        width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+    }
+
+    .preview-header {
+        min-height: 62px;
+        padding: 0 10px;
+        gap: 7px;
+    }
+
+    #previewTitle {
+        font-size: 13px;
+        letter-spacing: -.3px;
+    }
+
+    .preview-header-actions {
+        gap: 6px;
+    }
+
+    .preview-open {
+        padding: 10px 9px;
+        min-height: 38px;
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    .preview-close {
+        width: 35px;
+        height: 35px;
+        font-size: 22px;
+    }
+}
+
+@media(max-width:350px) {
+    .service-box {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .service-box h3 {
+        font-size: 12px;
+    }
+
+    .service-box p {
+        font-size: 9px;
+    }
+
+    .service-actions a {
+        font-size: 10px;
+    }
+
+    #previewTitle {
+        font-size: 11px;
+    }
+
+    .preview-open {
+        padding: 9px 7px;
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="wrap nav">
+        <a class="brand" href="index.html">NOVA<span>.</span></a>
+
+        <button class="menu-btn" aria-label="Open menu">☰</button>
+
+        <nav class="links">
+            <a href="index.html">Home</a>
+            <a class="active" href="services.html">Services</a>
+            <a href="projects.html">Projects</a>
+            <a href="insights.html">Insights</a>
+            <a href="contact.html">Contact</a>
+            <a class="nav-cta" href="contact.html">Let's Talk ↗</a>
+        </nav>
+
+        <a class="nav-cta" href="contact.html">Let's Talk ↗</a>
+    </div>
+</header>
+
+<main class="services-page">
+<div class="services-wrap">
+
+    <div class="services-heading">
+        <small>OUR SERVICES</small>
+        <h1>Feel The Power Of Technology<br>Software Service</h1>
+        <p>
+            We provide innovative technology solutions
+            to help your business grow, innovate and succeed.
+        </p>
+    </div>
+
+    <div class="service-grid">
+
+        <!-- SOFTWARE DESIGN -->
+        <article class="service-box">
+            <div class="service-art">
+                <span class="illustration">🎨</span>
+            </div>
+            <h3>Software Design</h3>
+            <p>We provide professional software design services for businesses of every size and industry.</p>
+
+            <div class="service-actions">
+                <a href="contact.html?service=Software%20Design" class="buy-btn">Buy ↗</a>
+                <a href="#" class="preview-btn" data-preview-url="https://aryandhiman.com">Preview ↗</a>
+            </div>
+        </article>
+
+        <!-- DATA SECURITY -->
+        <article class="service-box">
+            <div class="service-art">
+                <span class="illustration">🔐</span>
+            </div>
+            <h3>Data Security</h3>
+            <p>Protect your important business information with reliable security and data protection solutions.</p>
+
+            <div class="service-actions">
+                <a href="contact.html?service=Data%20Security" class="buy-btn">Buy ↗</a>
+                <a href="#" class="preview-btn" data-preview-url="https://example.com">Preview ↗</a>
+            </div>
+        </article>
+
+        <!-- APP INTEGRATION -->
+        <article class="service-box">
+            <div class="service-art">
+                <span class="illustration">📱</span>
+            </div>
+            <h3>App Integration</h3>
+            <p>Connect your digital tools and applications for a smoother and smarter workflow.</p>
+
+            <div class="service-actions">
+                <a href="contact.html?service=App%20Integration" class="buy-btn">Buy ↗</a>
+                <a href="#" class="preview-btn" data-preview-url="https://example.com">Preview ↗</a>
+            </div>
+        </article>
+
+        <!-- SOCIAL MARKETING -->
+        <article class="service-box">
+            <div class="service-art">
+                <span class="illustration">📲</span>
+            </div>
+            <h3>Social Marketing</h3>
+            <p>Grow your brand online through creative social media strategies and digital campaigns.</p>
+
+            <div class="service-actions">
+                <a href="contact.html?service=Social%20Marketing" class="buy-btn">Buy ↗</a>
+                <a href="#" class="preview-btn" data-preview-url="https://example.com">Preview ↗</a>
+            </div>
+        </article>
+
+        <!-- DEVELOPMENT -->
+        <article class="service-box">
+            <div class="service-art">
+                <span class="illustration">💻</span>
+            </div>
+            <h3>Development</h3>
+            <p>Build modern, responsive and scalable websites and applications for your business.</p>
+
+            <div class="service-actions">
+                <a href="contact.html?service=Development" class="buy-btn">Buy ↗</a>
+                <a href="#" class="preview-btn" data-preview-url="https://example.com">Preview ↗</a>
+            </div>
+        </article>
+
+        <!-- BUSINESS STRATEGY -->
+        <article class="service-box">
+            <div class="service-art">
+                <span class="illustration">🎯</span>
+            </div>
+            <h3>Business Strategy</h3>
+            <p>Discover smart business strategies to improve performance and achieve your goals.</p>
+
+            <div class="service-actions">
+                <a href="contact.html?service=Business%20Strategy" class="buy-btn">Buy ↗</a>
+                <a href="#" class="preview-btn" data-preview-url="https://example.com">Preview ↗</a>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="service-cta">
+        <h2>Ready To Build Something Amazing?</h2>
+        <p>Let's discuss your ideas and find the right technology solution.</p>
+        <a href="contact.html">Get In Touch →</a>
+    </div>
+
+</div>
+</main>
+
+<!-- WEBSITE PREVIEW POPUP -->
+<div class="preview-modal" id="previewModal">
+    <div class="preview-window">
+
+        <div class="preview-header">
+
+            <span id="previewTitle">Website Preview</span>
+
+            <div class="preview-header-actions">
+
+                <a href="#"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="preview-open"
+                   id="openPreview">
+                    Open in New Tab <span>↗</span>
+                </a>
+
+                <button class="preview-close"
+                        id="closePreview"
+                        aria-label="Close preview">
+                    &times;
+                </button>
+
+            </div>
+        </div>
+
+        <iframe id="previewFrame"
+                src="about:blank"
+                title="Website Preview"
+                allow="fullscreen; autoplay; clipboard-read; clipboard-write">
+        </iframe>
+
+    </div>
+</div>
+
+<footer>
+    <div class="wrap foot">
+        <span>© <span data-year></span> NOVA Technology. All rights reserved.</span>
+        <span>Build. Innovate. Elevate.</span>
+    </div>
+</footer>
+
+<nav class="mobile-bottom">
+    <a href="index.html"><span>⌂</span>Home</a>
+    <a href="services.html" class="active"><span>▦</span>Services</a>
+    <a href="projects.html"><span>▣</span>Projects</a>
+    <a href="insights.html"><span>⌁</span>Insights</a>
+    <a href="contact.html"><span>♙</span>Contact</a>
+</nav>
+
+<script>
+const modal = document.getElementById("previewModal");
+const frame = document.getElementById("previewFrame");
+const closeBtn = document.getElementById("closePreview");
+const openPreview = document.getElementById("openPreview");
+const previewTitle = document.getElementById("previewTitle");
+
+const previewButtons = document.querySelectorAll("[data-preview-url]");
+
+previewButtons.forEach(button => {
+    button.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const url = this.dataset.previewUrl;
+        const card = this.closest(".service-box");
+        const serviceName = card.querySelector("h3").textContent;
+
+        if (!url || url.includes("example.com")) {
+            alert("Is service ka actual preview URL abhi add nahi kiya gaya hai.");
+            return;
+        }
+
+        previewTitle.textContent = serviceName + " — Live Preview";
+        frame.src = url;
+        openPreview.href = url;
+
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
+});
+
+function closePreview() {
+    modal.classList.remove("active");
+    frame.src = "about:blank";
+    openPreview.href = "#";
+    document.body.style.overflow = "";
+}
+
+closeBtn.addEventListener("click", closePreview);
+
+modal.addEventListener("click", function(e) {
+    if (e.target === modal) {
+        closePreview();
+    }
+});
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && modal.classList.contains("active")) {
+        closePreview();
+    }
+});
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
